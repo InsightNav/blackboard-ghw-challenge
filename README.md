@@ -29,4 +29,6 @@ API_KEY=your_api_key_here
 ## Run 
 ```
 python3 test.py
+python create_a_thread.py
+python Response.py
 ```
