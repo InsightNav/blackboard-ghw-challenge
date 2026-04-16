@@ -1,102 +1,124 @@
 # blackboard-ghw-challenge
 
-# 🤖 Backboard Assistant Project
+# 🤖 Blackboard Assistant Challenge
 
-A Python-based project demonstrating how to use the Backboard API to create assistants, upload documents, and interact with them using threads and streaming responses.
+A Python-based project demonstrating how to use the Blackboard API to create assistants, manage threads, and interact with intelligent conversation systems. This project includes multi-step challenges to help you master the Blackboard SDK.
 
 ---
 
-## 🚀 Features
+## 🚀 Project Overview
 
-* ✅ Create an assistant using Backboard API
-* ✅ Upload documents to the assistant
-* ✅ Wait for document indexing
-* ✅ Create conversation threads
-* ✅ Send messages and receive streamed responses
+- **assistant_id.py** - Generate and store an assistant ID
+- **create_a_thread.py** - Create conversation threads with the assistant
+- **challenge4/** - Multi-step challenge exercises (step1-7)(includes steps to give your assistant brain and retain memories)
 
 ---
 
 ## 🛠 Tech Stack
 
-* Python 3.12
+* Python 3.12+
 * backboard-sdk
-* asyncio
 * python-dotenv
+* asyncio
 
 ---
 
 ## ⚙️ Setup
 
+### Clone the repository
+
 ```bash
-git clone https://github.com/InsightNav/blackboard-ghw-challenge/tree/rag_implementation
-cd blackboard-ghw-challenge
+git clone https://github.com/InsightNav/blackboard-ghw-challenge/tree/Giving-Assistant-A-Brain
+```
+
+### Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
 ---
 
-## 🔑 Environment Variables
+## 🔑 Environment Configuration
 
-Create a `.env` file in the root directory:
+Create a `.env` file in the root directory with your API credentials:
 
-```
+```env
 API_KEY=your_actual_api_key_here
 ```
 
-Copy and paste the assistant_id after generating it with the help of test.py
-
-```
-ASSISTANT_ID=YOUR-GENERATED-ASSISANT-ID
-```
 ---
 
 ## ▶️ How to Run
 
-Run the scripts in sequence:
+### Step 1: Generate Assistant ID
 
 ```bash
-python3 test.py
-python3 challenge3.py
+python3 assistant_id.py
+```
+
+Copy the generated assistant ID and add it to your `.env` file.
+
+### Step 2: Create a Thread
+
+```bash
+python3 create_a_thread.py
+```
+
+### Step 3: Challenge Exercises
+
+Run the challenge steps in sequence:
+
+```bash
+python3 challenge4/step1.py
+python3 challenge4/step2.py
+# ... continue through step7.py
 ```
 
 ---
 
-## 📄 Document Upload Flow
-
-The project includes functionality to:
-
-1. Upload a PDF document to the assistant
-2. Wait until the document is indexed
-3. Query the assistant based on the uploaded content
-
-Example prompt used:
+## 📌 Project Structure
 
 ```
-What are the key points in the uploaded document?
+.
+├── README.md                 # This file
+├── requirements.txt          # Python dependencies
+├── .gitignore               # Git ignore rules
+├── .env                     # Environment variables (create this)
+├── assistant_id.py          # Assistant initialization
+├── create_a_thread.py       # Thread creation
+└── challenge4/              # Challenge exercises
+    ├── step1.py
+    ├── step2.py
+    ├── step3.py
+    ├── step4.py
+    ├── step5.py
+    ├── step6.py
+    └── step7.py
 ```
 
 ---
 
 ## ⚠️ Common Issues
 
-* **API Key Error**
-  Ensure `.env` is loaded and `API_KEY` is valid.
-
-* **NoneType Header Error**
-  Happens when `API_KEY` is not set properly.
-
-* **NameError (assistant not defined)**
-  Make sure correct variables are used when creating threads.
+* **API Key Error** - Ensure `.env` is in the root directory and `API_KEY` is valid
+* **NoneType Header Error** - Check that `API_KEY` is properly loaded from environment variables
+* **NameError: name 'assistant_id' is not defined** - Ensure you've run `assistant_id.py` first and set the `ASSISTANT_ID` in `.env`
+* **Import Error with backboard** - Run `pip install --upgrade backboard-sdk`
 
 ---
 
-## 📌 Notes
+## 📝 Notes
 
-* Make sure your document file (e.g., `data.pdf`) exists in the project directory
-* Use `dotenv.load_dotenv()` if environment variables are not loading
+* Always use `dotenv.load_dotenv()` to load environment variables
+* The `.env` file should never be committed to version control (see `.gitignore`)
+* Use async/await patterns when calling API methods for better performance
 
 ---
 
 ## 📜 License
 
-This project is for learning and experimentation purposes.
+MIT
+
+---
+KEEP LEARNING , KEEP BUILDING

@@ -4,7 +4,7 @@ from backboard import BackboardClient
 import dotenv
 
 dotenv.load_dotenv()
-ASSISTANT_ID = "c217d694-d189-4386-8b58-0c03440f8f40"
+ASSISTANT_ID = "your_assistant_id"
 
 async def main():
     client = BackboardClient(api_key=os.getenv("API_KEY"))
